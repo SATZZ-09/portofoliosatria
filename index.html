@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8FAFC" />
+  <title>Portofolio Digital Interaktif</title>
+
+  <!-- Google Fonts: Anton (Tipografi Editorial Besar) & Plus Jakarta Sans (Teks Modern) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/extras.css" />
+</head>
+<body class="bg-editorial-grid">
+
+  <!-- CATATAN: Untuk mengganti Nama Lengkap, Biodata, Email, atau Proyek,
+       edit langsung file js/data.js (baris paling atas). -->
+
+  <!-- ===================================================================
+       FLOATING PILL NAVIGATION
+       =================================================================== -->
+  <nav class="floating-nav-wrap" aria-label="Navigasi Utama">
+    <button class="nav-pill-btn active" data-nav="beranda">Beranda</button>
+    <button class="nav-pill-btn" data-nav="tentang">Tentang Saya</button>
+    <button class="nav-pill-btn" data-nav="project">Project Saya</button>
+    <button class="nav-pill-btn" data-nav="pengalaman">Pengalaman</button>
+    <button id="btn-open-cmd" class="nav-cmd-btn" title="Pencarian Cepat (Ctrl + K)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <kbd>Ctrl K</kbd>
+    </button>
+  </nav>
+
+  <!-- ===================================================================
+       HALAMAN 0: BERANDA (BOLD EDITORIAL 3-LAYER HERO + 2 FOTO RESMI)
+       =================================================================== -->
+  <main id="page-beranda" class="page-view active">
+    <section id="hero-stage" class="hero-stage">
+
+      <!-- Sudut Kiri Atas: Peran & Status -->
+      <div class="hud-corner hud-top-left">
+        <div class="status-chip" data-nav="tentang" title="Lihat profil lengkap">
+          <span class="pulse-dot"></span>
+          <span id="hud-role"></span>
+        </div>
+      </div>
+
+      <!-- Sudut Kanan Atas: Panah Interaktif Menuju Project -->
+      <div class="hud-corner hud-top-right">
+        <button class="hud-arrow-btn" data-nav="project">
+          <span>Jelajahi Karya</span>
+          <svg width="34" height="18" viewBox="0 0 38 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="1" y1="9" x2="35" y2="9"></line>
+            <polyline points="28 2 36 9 28 16"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Komposisi Utama 3 Lapisan -->
+      <div class="hero-composition">
+        <div class="hero-glow-orb"></div>
+
+        <!-- Lapisan 1: Teks Solid Navy -->
+        <div id="hero-word-back" class="hero-word hero-word-back" aria-hidden="true">PORTFOLIO</div>
+
+        <!-- Lapisan 2: Bingkai 2 Foto Resmi (Klik untuk beralih halus) -->
+        <div id="hero-portrait-layer" class="hero-portrait-layer">
+          <div id="portrait-frame" class="portrait-frame" title="Klik untuk melihat potret kedua">
+            <img id="hero-slide-0" class="hero-photo-slide active" src="assets/foto-biru.jpg" alt="Potret Editorial Seragam Biru" />
+            <img id="hero-slide-1" class="hero-photo-slide" src="assets/foto-putih.jpg" alt="Potret Editorial Seragam Putih" />
+          </div>
+        </div>
+
+        <!-- Lapisan 3: Teks Outline Putih Melintasi Foto -->
+        <div id="hero-word-front" class="hero-word hero-word-front" aria-label="PORTFOLIO">PORTFOLIO</div>
+      </div>
+
+      <!-- Sudut Kiri Bawah: Nama & Lokasi -->
+      <div class="hud-corner hud-bottom-left">
+        <div class="hud-name-block" data-nav="tentang">
+          <div id="hud-name" class="hud-name-title"></div>
+          <div id="hud-location" class="hud-name-sub"></div>
+        </div>
+      </div>
+
+      <!-- Tengah Bawah: Switcher Halus Khusus 2 Foto Resmi (Tanpa Upload) -->
+      <div class="hero-photo-switcher" aria-label="Pilih potret">
+        <button class="photo-dot-btn active" data-hero-photo="0">01</button>
+        <button class="photo-dot-btn" data-hero-photo="1">02</button>
+      </div>
+
+      <!-- Sudut Kanan Bawah: Salin Email Cepat -->
+      <div class="hud-corner hud-bottom-right">
+        <button class="hud-link-btn" onclick="copyEmailToClipboard()" title="Klik untuk menyalin alamat email">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span id="hud-handle"></span>
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       HALAMAN 1: TENTANG SAYA (BENTO GRID + DUAL-PHOTO STACK)
+       =================================================================== -->
+  <section id="page-tentang" class="page-view">
+    <div class="page-container">
+      <header class="section-header">
+        <div class="section-eyebrow">01 — Profil & Keahlian</div>
+        <h1 class="section-title">Tentang Saya</h1>
+        <p class="section-subtitle">Mengenal latar belakang, pendekatan kerja, serta teknologi yang saya gunakan untuk membangun produk web yang bermanfaat.</p>
+      </header>
+
+      <div class="bento-grid">
+        <!-- Kartu Profil Utama -->
+        <div class="bento-card col-span-7" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="margin-bottom:18px;">
+              <h2 id="about-name" style="font-size:1.6rem; font-weight:800; color:var(--navy-deep); letter-spacing:-0.02em;"></h2>
+              <div id="about-role" style="font-size:0.92rem; font-weight:600; color:var(--blue-shirt); margin-top:2px;"></div>
+            </div>
+            <h3 id="about-headline" style="font-size:1.18rem; font-weight:700; color:var(--navy-deep); margin-bottom:12px; line-height:1.4;"></h3>
+            <p id="about-bio" style="font-size:0.95rem; color:var(--text-secondary); margin-bottom:22px;"></p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button class="btn-primary" data-nav="project">Lihat Project Saya &rarr;</button>
+              <button class="btn-outline" data-nav="pengalaman">Hubungi & Pengalaman</button>
+            </div>
+          </div>
+
+          <div id="about-stats" class="stat-grid-inline"></div>
+        </div>
+
+        <!-- Kartu Dual-Photo Interactive Stack (Menampilkan Kedua Foto Resmi) -->
+        <div class="bento-card photo-stack-card col-span-5">
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--blue-sky); font-weight:700;">
+            Potret Pribadi
+          </div>
+
+          <div id="dual-photo-stage" class="dual-photo-stage" title="Klik untuk membalik tumpukan foto">
+            <div id="stack-card-putih" class="stack-photo front">
+              <img id="stack-img-putih" src="assets/foto-putih.jpg" alt="Foto Profil Seragam Putih" />
+            </div>
+            <div id="stack-card-biru" class="stack-photo back">
+              <img id="stack-img-biru" src="assets/foto-biru.jpg" alt="Foto Profil Seragam Biru" />
+            </div>
+          </div>
+
+          <button id="stack-caption-btn" type="button" class="stack-caption-bar">
+            <span>Potret 01 / 02</span> &bull; <span>Klik untuk balik</span>
+          </button>
+        </div>
+
+        <!-- Kartu Interactive Tech Stack -->
+        <div class="bento-card bento-card-ice col-span-8">
+          <div>
+            <h3 style="font-size:1.22rem; font-weight:800; color:var(--navy-deep);">Tech Stack Interaktif</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary);">Klik salah satu teknologi untuk melihat peran dan proyek yang menggunakannya.</p>
+          </div>
+          <div id="skill-groups-container" class="skill-groups"></div>
+          <div id="skill-detail-box" class="skill-detail-box"></div>
+        </div>
+
+        <!-- Kartu Prinsip Kerja -->
+        <div class="bento-card col-span-4">
+          <h3 style="font-size:1.18rem; font-weight:800; color:var(--navy-deep); margin-bottom:8px;">Prinsip Kerja</h3>
+          <div id="about-principles"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       HALAMAN 2: PROJECT SAYA
+       =================================================================== -->
+  <section id="page-project" class="page-view">
+    <div class="page-container">
+      <header class="section-header">
+        <div class="section-eyebrow">02 — Karya Pilihan</div>
+        <h1 class="section-title">Project Saya</h1>
+        <p class="section-subtitle">Kumpulan proyek web dan studi kasus terpilih. Klik kartu proyek mana saja untuk membaca tantangan, solusi, dan fitur lengkapnya.</p>
+      </header>
+
+      <div class="filter-bar">
+        <div id="project-filter-tabs" class="filter-tabs"></div>
+        <div id="active-tech-banner" class="tech-filter-banner" style="display:none;"></div>
+      </div>
+
+      <div id="projects-grid" class="projects-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       HALAMAN 3: PENGALAMAN SAYA & KONTAK CEPAT
+       =================================================================== -->
+  <section id="page-pengalaman" class="page-view">
+    <div class="page-container">
+      <header class="section-header">
+        <div class="section-eyebrow">03 — Perjalanan & Kontak</div>
+        <h1 class="section-title">Pengalaman Saya</h1>
+        <p class="section-subtitle">Klik setiap titik linimasa di bawah untuk membuka detail tanggung jawab dan pencapaian, atau kirim pesan cepat lewat panel di samping.</p>
+      </header>
+
+      <div class="timeline-layout">
+        <div id="timeline-list" class="timeline-list"></div>
+
+        <!-- Panel Kontak Cepat dengan Avatar Foto Seragam Putih -->
+        <aside class="contact-card">
+          <div class="contact-profile-row">
+            <img id="contact-avatar-img" class="contact-avatar" src="assets/foto-putih.jpg" alt="Avatar Kontak" />
+            <div>
+              <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--blue-sky); font-weight:700;">Kontak Cepat</div>
+              <h3 id="contact-name" style="font-size:1.15rem; font-weight:800; margin-top:2px;"></h3>
+            </div>
+          </div>
+
+          <p style="font-size:0.88rem; color:rgba(255,255,255,0.8);">
+            Pilih topik di bawah untuk mengisi pesan otomatis, lalu kirim langsung lewat Email atau WhatsApp.
+          </p>
+
+          <div id="quick-topic-chips" class="topic-chips"></div>
+
+          <textarea id="quick-message-input" class="quick-textarea" aria-label="Pesan cepat"></textarea>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button id="btn-send-email" class="btn-blue-light">Kirim via Email &rarr;</button>
+            <button id="btn-send-wa" class="btn-outline" style="color:#FFFFFF; border-color:rgba(181,208,246,0.4);">Chat via WhatsApp</button>
+            <button type="button" onclick="copyEmailToClipboard()" style="border:none; background:transparent; color:var(--blue-sky); font-family:inherit; font-size:0.82rem; font-weight:600; cursor:pointer; padding-top:4px;">
+              Atau salin alamat email saya
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       SLIDE-OVER CASE STUDY DRAWER
+       =================================================================== -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="project-drawer" class="drawer-panel" aria-label="Detail Proyek">
+    <div class="drawer-header">
+      <div>
+        <div id="drawer-eyebrow" style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--blue-shirt);"></div>
+        <h2 id="drawer-title" style="font-size:1.2rem; font-weight:800; color:var(--navy-deep); margin-top:2px;"></h2>
+      </div>
+      <button id="drawer-close-btn" class="icon-close-btn" aria-label="Tutup panel">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div id="drawer-body" class="drawer-content"></div>
+  </aside>
+
+  <!-- ===================================================================
+       COMMAND PALETTE MODAL (Ctrl + K)
+       =================================================================== -->
+  <div id="cmd-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Pencarian Cepat">
+    <div class="cmd-box">
+      <div class="cmd-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B8FD9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input id="cmd-search-input" class="cmd-input" type="text" placeholder="Cari halaman, studi kasus proyek, atau aksi cepat..." />
+        <span style="font-size:0.72rem; color:var(--text-muted); font-weight:700; padding:3px 7px; border:1px solid var(--border-soft); border-radius:6px;">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       TOAST NOTIFICATION
+       =================================================================== -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span style="width:8px; height:8px; border-radius:50%; background:var(--blue-sky);"></span>
+    <span id="toast-text">Berhasil disalin!</span>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/extras.js"></script>
+</body>
+</html>
