@@ -345,7 +345,8 @@ function renderProjectsPage() {
     .map(
       (proj) => `
       <article class="project-card" onclick="openProjectDrawer('${proj.id}')">
-        <div class="project-banner" style="background:${proj.accentGradient}; color:#FFFFFF;">
+        <div class="project-banner ${proj.screenshot ? "has-shot" : ""}" style="background:${proj.accentGradient}; color:#FFFFFF;">
+          ${proj.screenshot ? `<img class="project-shot" src="${proj.screenshot}" alt="Tangkapan layar ${proj.title.split("—")[0].trim()}" loading="lazy" />` : ""}
           <div style="display:flex; justify-content:space-between; align-items:center; z-index:2;">
             <span style="font-size:0.74rem; font-weight:700; padding:4px 11px; border-radius:99px; background:rgba(255,255,255,0.18); backdrop-filter:blur(6px);">
               ${proj.category}
@@ -396,6 +397,8 @@ window.openProjectDrawer = function (projectId) {
       <p style="font-size:0.9rem; opacity:0.92; margin-top:10px;">${proj.shortDesc}</p>
     </div>
 
+    ${proj.screenshot ? `<figure class="shot-fig" data-lightbox><img src="${proj.screenshot}" alt="Tangkapan layar ${proj.title}" /><figcaption>Tangkapan layar aplikasi &bull; ketuk untuk memperbesar</figcaption></figure>` : ""}
+
     <div class="case-box">
       <h4>Tantangan / Masalah</h4>
       <p style="font-size:0.92rem; color:var(--text-secondary);">${proj.challenge}</p>
@@ -421,12 +424,9 @@ window.openProjectDrawer = function (projectId) {
     </div>
 
     <div style="display:flex; flex-wrap:wrap; gap:10px; padding-top:10px; border-top:1px solid var(--border-soft);">
-      <a href="${proj.demoUrl}" target="_blank" rel="noopener" class="btn-primary" onclick="if(this.getAttribute('href')==='#'){event.preventDefault(); showToast('Isi link Live Demo di file js/data.js');}">
-        Live Demo &nearr;
-      </a>
-      <a href="${proj.repoUrl}" target="_blank" rel="noopener" class="btn-outline" onclick="if(this.getAttribute('href')==='#'){event.preventDefault(); showToast('Isi link GitHub di file js/data.js');}">
-        Lihat Source Code
-      </a>
+      ${proj.demoUrl ? `<a href="${proj.demoUrl}" target="_blank" rel="noopener" class="btn-primary">Live Demo &nearr;</a>` : ""}
+      ${proj.repoUrl && proj.repoUrl !== "#" ? `<a href="${proj.repoUrl}" target="_blank" rel="noopener" class="btn-outline">Lihat Source Code</a>` : ""}
+      ${!proj.demoUrl && proj.screenshot ? `<span style="font-size:0.84rem; color:var(--text-muted);">Aplikasi ini bersifat internal, sehingga ditampilkan lewat tangkapan layar.</span>` : ""}
     </div>
   `;
 

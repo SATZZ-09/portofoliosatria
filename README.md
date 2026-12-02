@@ -44,4 +44,3 @@ Untuk kembali ke tampilan v2, hapus dua baris `extras` di `index.html`.
 - Responsif: navigasi muat di layar 360px, tombol pencarian tersedia di HP, tinggi layar dinamis (dvh), area aman notch, HP landscape, dan mode kurangi animasi.
 
 Mau mengatur chip melayang atau teks peran? Ubah `profile.roles` di `js/data.js` (opsional) atau daftar `floatChips` di `js/extras.js`.
-"# portofoliosatria" 

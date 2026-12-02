@@ -18,7 +18,7 @@ const PORTFOLIO_DATA = {
     location: "Jawa Barat, Indonesia",
     shortHandle: "portfolio.dev",
     email: "putraanugrahsatria735@gmail.com",
-    whatsappNumber: "6281224496252", // Format internasional tanpa +
+    whatsappNumber: "621224496252", // Format internasional tanpa +
     githubUrl: "https://github.com/SATZZ-09",
 
     // 3. DUA FOTO RESMI YANG SUDAH TERPASANG DI FOLDER assets/
@@ -140,7 +140,8 @@ const PORTFOLIO_DATA = {
         "Pengelolaan database bersamaan agar pencatatan oleh beberapa petugas tetap akurat."
       ],
       techStack: ["Python", "Flask", "SQLite & SQLAlchemy", "Tailwind CSS", "OpenPyXL", "PWA", "PythonAnywhere"],
-      demoUrl: "https://tabungansekolah02.pythonanywhere.com/",
+      screenshot: "assets/nero-webapp.png",
+      demoUrl: "", // sengaja dikosongkan: hanya tampil tangkapan layar
       repoUrl: "#"
     },
     {
@@ -160,7 +161,8 @@ const PORTFOLIO_DATA = {
         "Di-deploy langsung secara online untuk pengujian pengguna nyata."
       ],
       techStack: ["Python", "Flask", "HTML5 & CSS3", "JavaScript", "SQLite & SQLAlchemy", "PythonAnywhere"],
-      demoUrl: "https://Satria09.pythonanywhere.com",
+      screenshot: "assets/sakuku.png",
+      demoUrl: "", // sengaja dikosongkan: hanya tampil tangkapan layar
       repoUrl: "#"
     },
     {
@@ -179,6 +181,7 @@ const PORTFOLIO_DATA = {
         "Pengembangan kolaboratif menggunakan alur kerja Git dan deployment GitHub Pages."
       ],
       techStack: ["HTML5 & CSS3", "Tailwind CSS", "JavaScript", "GitHub Pages"],
+      screenshot: "assets/nusa-eco.png",
       demoUrl: "https://rdhnfrzi.github.io/NusaEco/",
       repoUrl: "#"
     }

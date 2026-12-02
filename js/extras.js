@@ -242,3 +242,18 @@
     });
   }
 })();
+
+/* 14. Perbesar tangkapan layar proyek (klik gambar, klik lagi atau Esc untuk menutup) */
+(() => {
+  const close = () => document.querySelector(".lightbox")?.remove();
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".lightbox")) return close();
+    const img = e.target.closest("[data-lightbox] img");
+    if (!img) return;
+    const box = document.createElement("div");
+    box.className = "lightbox";
+    box.innerHTML = `<img src="${img.src}" alt="${img.alt}" />`;
+    document.body.appendChild(box);
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+})();
