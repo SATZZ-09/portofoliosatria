@@ -226,6 +226,23 @@ const PORTFOLIO_DATA = {
     }
   ],
 
+  // SERTIFIKAT — simpan foto (.jpg/.png) di folder assets/sertifikat/,
+  // lalu salin satu blok { ... } di bawah ini untuk menambah sertifikat baru.
+  certificates: [
+    {
+      id: "web-design-techno-versary",
+      title: "Web Design Competition",
+      issuer: "HIMA-TI FKOM Universitas Kuningan — Techno Versary Vol. II",
+      category: "Lomba",
+      date: "Desember 2026",
+      achievement: "Participant",
+      description: "Partisipasi lomba Web Design bertema \"EcoDigital for Environment\" yang diselenggarakan oleh Himpunan Mahasiswa Teknik Informatika, Fakultas Ilmu Komputer, Universitas Kuningan.",
+      credentialId: "031/PAN-TV/HIMATI-FKOM/XII/2026",
+      image: "assets/sertifikat/web-design-techno-versary.jpg",
+      file: "assets/sertifikat/web-design-techno-versary.pdf" // opsional, boleh dikosongkan ""
+    }
+  ],
+
   quickTopics: [
     {
       label: "Diskusi Proyek Web",

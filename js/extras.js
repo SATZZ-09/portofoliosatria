@@ -146,7 +146,7 @@
   /* 8. Kartu muncul perlahan saat terlihat */
   function reveal() {
     if (!("IntersectionObserver" in window) || reduce) return;
-    const sel = ".section-header, .bento-card, .project-card, .timeline-item, .contact-card";
+    const sel = ".section-header, .bento-card, .project-card, .timeline-item, .contact-card, .cert-card";
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
@@ -159,12 +159,14 @@
     });
     watch(document);
     new MutationObserver(() => watch($("#projects-grid"))).observe($("#projects-grid"), { childList: true });
+    const cg = $("#certs-grid");
+    if (cg) new MutationObserver(() => watch(cg)).observe(cg, { childList: true });
   }
 
   /* 9. Sorotan lembut mengikuti kursor di dalam kartu */
   function spotlight() {
     document.addEventListener("pointermove", (e) => {
-      const c = e.target.closest && e.target.closest(".bento-card, .project-card");
+      const c = e.target.closest && e.target.closest(".bento-card, .project-card, .cert-card");
       if (!c) return;
       const r = c.getBoundingClientRect();
       c.style.setProperty("--mx", `${e.clientX - r.left}px`);
@@ -212,7 +214,7 @@
 
   /* 12. Label navigasi singkat di layar sempit */
   function shortNavLabels() {
-    const short = { beranda: "Beranda", tentang: "Tentang", project: "Project", pengalaman: "Pengalaman" };
+    const short = { beranda: "Beranda", tentang: "Tentang", project: "Project", pengalaman: "Pengalaman", sertifikat: "Sertifikat" };
     const full = {};
     $$(".nav-pill-btn").forEach((b) => { full[b.dataset.nav] = b.textContent.trim(); b.setAttribute("aria-label", full[b.dataset.nav]); });
     const mq = matchMedia("(max-width: 480px)");

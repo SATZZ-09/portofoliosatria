@@ -27,6 +27,7 @@
     <button class="nav-pill-btn" data-nav="tentang">Tentang Saya</button>
     <button class="nav-pill-btn" data-nav="project">Project Saya</button>
     <button class="nav-pill-btn" data-nav="pengalaman">Pengalaman</button>
+    <button class="nav-pill-btn" data-nav="sertifikat">Sertifikat</button>
     <button id="btn-open-cmd" class="nav-cmd-btn" title="Pencarian Cepat (Ctrl + K)">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
       <kbd>Ctrl K</kbd>
@@ -232,6 +233,27 @@
           </div>
         </aside>
       </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       HALAMAN 4: SERTIFIKAT (GALERI FOTO SERTIFIKAT)
+       Tambah / ubah sertifikat di js/data.js bagian "certificates".
+       =================================================================== -->
+  <section id="page-sertifikat" class="page-view">
+    <div class="page-container">
+      <header class="section-header">
+        <div class="section-eyebrow">04 — Pencapaian &amp; Kredensial</div>
+        <h1 class="section-title">Sertifikat</h1>
+        <p class="section-subtitle">Kumpulan sertifikat dari lomba, pelatihan, dan kegiatan yang pernah saya ikuti. Klik foto sertifikat untuk memperbesar.</p>
+      </header>
+
+      <div class="filter-bar">
+        <div id="cert-filter-tabs" class="filter-tabs"></div>
+        <div id="cert-count" class="tech-filter-banner"></div>
+      </div>
+
+      <div id="certs-grid" class="certs-grid"></div>
     </div>
   </section>
 

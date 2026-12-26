@@ -20,7 +20,8 @@ const state = {
   activeCategory: "Semua",
   activeTechFilter: null,
   selectedSkill: null,
-  openTimelineIndex: 0
+  openTimelineIndex: 0,
+  activeCertCategory: "Semua"
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -33,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderAboutPage();
   renderProjectsPage();
   renderExperiencePage();
+  renderCertificatesPage();
   setupParallaxHero();
   setupRouting();
   setupCommandPalette();
@@ -149,7 +151,7 @@ function setupAboutPhotoStack() {
    4. SPA MULTI-PAGE ROUTING (#beranda, #tentang, #project, #pengalaman)
    ========================================================================= */
 function setupRouting() {
-  const validPages = ["beranda", "tentang", "project", "pengalaman"];
+  const validPages = ["beranda", "tentang", "project", "pengalaman", "sertifikat"];
 
   function syncFromHash() {
     const hash = window.location.hash.replace("#", "").trim();
@@ -521,6 +523,66 @@ function renderExperiencePage() {
 }
 
 /* =========================================================================
+   8b. HALAMAN SERTIFIKAT — GALERI FOTO + FILTER KATEGORI
+   ========================================================================= */
+function renderCertificatesPage() {
+  const certs = PORTFOLIO_DATA.certificates || [];
+  const grid = $("#certs-grid");
+  if (!grid) return;
+
+  const categories = ["Semua", ...new Set(certs.map((c) => c.category))];
+  const tabsWrap = $("#cert-filter-tabs");
+  tabsWrap.innerHTML = categories
+    .map(
+      (cat) => `<button class="filter-btn ${state.activeCertCategory === cat ? "active" : ""}" data-cert-cat="${cat}">${cat}</button>`
+    )
+    .join("");
+
+  tabsWrap.onclick = (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    state.activeCertCategory = btn.getAttribute("data-cert-cat");
+    renderCertificatesPage();
+  };
+
+  const filtered = certs.filter(
+    (c) => state.activeCertCategory === "Semua" || c.category === state.activeCertCategory
+  );
+  $("#cert-count").innerHTML = `<span><strong>${filtered.length}</strong> Sertifikat</span>`;
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="cert-empty">Belum ada sertifikat pada kategori ini.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered
+    .map(
+      (c) => `
+      <article class="cert-card">
+        <figure class="cert-thumb" data-lightbox title="Klik untuk memperbesar">
+          <img src="${c.image}" alt="Sertifikat ${c.title}" loading="lazy" />
+          <span class="cert-badge">${c.category}</span>
+          <span class="cert-zoom">Perbesar &#x2922;</span>
+        </figure>
+        <div class="cert-body">
+          <div class="cert-meta">
+            <span>${c.date}</span>
+            ${c.achievement ? `<span class="cert-achv">${c.achievement}</span>` : ""}
+          </div>
+          <h3 class="cert-title">${c.title}</h3>
+          <div class="cert-issuer">${c.issuer}</div>
+          ${c.description ? `<p class="cert-desc">${c.description}</p>` : ""}
+          <div class="cert-footer">
+            ${c.credentialId ? `<span class="cert-id" title="Nomor Sertifikat">No. ${c.credentialId}</span>` : "<span></span>"}
+            ${c.file ? `<a href="${c.file}" target="_blank" rel="noopener" class="cert-link">Lihat PDF &nearr;</a>` : ""}
+          </div>
+        </div>
+      </article>`
+    )
+    .join("");
+}
+
+/* =========================================================================
    9. COMMAND PALETTE (Ctrl + K) — BERSIH TANPA OPSI UPLOAD
    ========================================================================= */
 function setupCommandPalette() {
@@ -533,6 +595,12 @@ function setupCommandPalette() {
     { label: "Ke Halaman Tentang Saya", tag: "Halaman", action: () => navigateTo("tentang") },
     { label: "Ke Halaman Project Saya", tag: "Halaman", action: () => navigateTo("project") },
     { label: "Ke Halaman Pengalaman & Kontak", tag: "Halaman", action: () => navigateTo("pengalaman") },
+    { label: "Ke Halaman Sertifikat", tag: "Halaman", action: () => navigateTo("sertifikat") },
+    ...(PORTFOLIO_DATA.certificates || []).map((c) => ({
+      label: `Lihat Sertifikat: ${c.title}`,
+      tag: "Sertifikat",
+      action: () => navigateTo("sertifikat")
+    })),
     ...PORTFOLIO_DATA.projects.map((p) => ({
       label: `Buka Proyek: ${p.title}`,
       tag: "Studi Kasus",
